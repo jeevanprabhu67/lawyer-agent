@@ -544,31 +544,18 @@
       </label>
 
       <input type="password" id="api-key" placeholder="Groq Key (gsk_...)" />
-      <button type="button" class="danger" id="delete-all-btn" title="Delete all chat messages">Delete All</button>
+      <button type="button" class="danger" id="delete-all-btn" title="Delete all chat history">Delete All</button>
     </div>
   </header>
 
   <div id="status-bar">
-    <span id="status-text">Mode: Normal (brief replies). Enter a Groq key (or pass #key=...) or switch to Offline WebLLM.</span>
+    <span id="status-text">Mode: Normal (brief replies). Chat history is saved locally in your browser.</span>
     <span id="file-status">No file attached</span>
   </div>
 
   <div id="stage">
     <section id="desk-scene">
-      <div id="chat-box">
-        <div class="msg-row assistant-row">
-          <div class="msg assistant">
-            <span class="tag tag-normal">NORMAL MODE</span>
-            Welcome to Version 1!
-            - <b>Normal</b> gives brief, direct answers right at the desk.
-            - <b>Deep Search</b> opens a big Grand Library scene where the bot slowly passes the shelves, finds a random book ("FOUND IT!"), and returns to tell you the answer.
-          </div>
-          <div class="msg-actions">
-            <span>System</span>
-            <button type="button" class="del-msg-btn" title="Delete this message">Delete</button>
-          </div>
-        </div>
-      </div>
+      <div id="chat-box"></div>
     </section>
 
     <section id="library-scene" aria-label="Grand Library Search Scene">
@@ -630,6 +617,8 @@
   <script type="module">
     import * as webllm from "https://esm.run/@mlc-ai/web-llm";
 
+    const HISTORY_STORAGE_KEY = "grand_library_chat_history_v1";
+
     const chatBox = document.getElementById("chat-box");
     const messageForm = document.getElementById("message-form");
     const messageInput = document.getElementById("message-input");
@@ -679,17 +668,41 @@
     ];
 
     let searchMode = "normal";
-    let chatEntries = [];
+    let chatEntries = []; // { id, role, content, tags }
     let offlineEngine = null;
     let attachedFileName = "";
     let attachedFileContent = "";
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(chatEntries));
+      } catch (err) {
+        console.warn("Could not save chat history:", err);
+      }
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return;
+        chatEntries = parsed.filter((m) => m && typeof m.content === "string" && (m.role === "user" || m.role === "assistant"));
+        chatBox.innerHTML = "";
+        chatEntries.forEach((entry) => {
+          appendChatMessage(entry.role, entry.content, entry.tags || [], entry.id, false);
+        });
+      } catch (err) {
+        console.warn("Could not load chat history:", err);
+      }
+    }
 
     function setSearchMode(mode) {
       searchMode = mode;
       if (mode === "normal") {
         modeNormalBtn.classList.add("active-normal");
         modeDeepBtn.classList.remove("active-deep");
-        statusText.textContent = "Mode: Normal (brief replies). Switch to Deep Search for the Grand Library book hunt.";
+        statusText.textContent = "Mode: Normal (brief replies). Chat history is saved locally in your browser.";
         botBubble.textContent = "Normal mode: brief & fast!";
       } else {
         modeDeepBtn.classList.add("active-deep");
@@ -773,19 +786,20 @@
           const entryId = row?.dataset?.entryId;
           if (entryId) {
             chatEntries = chatEntries.filter((item) => item.id !== entryId);
+            saveHistory();
           }
           row?.remove();
         };
       });
     }
-    wireDeleteButtons();
 
     deleteAllBtn.addEventListener("click", () => {
       chatEntries = [];
+      saveHistory();
       chatBox.innerHTML = "";
       pickedBookCard.classList.remove("visible");
       libraryScene.classList.remove("active");
-      botBubble.textContent = "All chats deleted!";
+      botBubble.textContent = "All chat history deleted!";
     });
 
     setInterval(() => {
@@ -799,8 +813,8 @@
 
     const BOT_LINES = [
       "Normal = brief reply. Deep Search = Grand Library!",
-      "Drag me anywhere on the screen!",
-      "Switch to Lawyer Agent for legal & contract analysis."
+      "Your chat history stays saved across reloads.",
+      "Drag me anywhere on the screen!"
     ];
 
     let dragged = false;
@@ -909,7 +923,7 @@
       return volume;
     }
 
-    function appendChatMessage(role, text, tags = [], entryId = null) {
+    function appendChatMessage(role, text, tags = [], entryId = null, shouldScroll = true) {
       const row = document.createElement("div");
       row.className = `msg-row ${role}-row`;
       if (entryId) row.dataset.entryId = entryId;
@@ -945,7 +959,9 @@
       chatBox.appendChild(row);
 
       wireDeleteButtons();
-      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+      if (shouldScroll) {
+        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+      }
       return body;
     }
 
@@ -1021,7 +1037,8 @@
 
       const userId = `msg_${Date.now()}_u`;
       appendChatMessage("user", prompt, [], userId);
-      chatEntries.push({ id: userId, role: "user", content: prompt });
+      chatEntries.push({ id: userId, role: "user", content: prompt, tags: [] });
+      saveHistory();
 
       let chosenVolume = null;
       if (isDeep) {
@@ -1080,7 +1097,8 @@
           }
         }
 
-        chatEntries.push({ id: assistantId, role: "assistant", content: finalAnswer });
+        chatEntries.push({ id: assistantId, role: "assistant", content: finalAnswer, tags });
+        saveHistory();
         botBubble.textContent = isDeep ? "Told you what the book had!" : "Brief answer ready!";
       } catch (err) {
         replyBody.textContent = `Error: ${err.message}`;
@@ -1091,6 +1109,9 @@
         messageInput.focus();
       }
     });
+
+    // Restore saved chat history on load
+    loadHistory();
   </script>
 </body>
 </html>
