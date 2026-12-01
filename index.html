@@ -13,7 +13,6 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #3b82f6;
-      --accent-2: #8b5cf6;
       --gold: #f59e0b;
       --emerald: #10b981;
     }
@@ -30,7 +29,6 @@
       overflow: hidden;
     }
 
-    /* Top Header */
     header {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
@@ -80,7 +78,6 @@
     button.ghost, label.file-btn.ghost { background: var(--panel-2); border: 1px solid var(--border); }
     button.gold { background: var(--gold); color: #090e1a; }
 
-    /* Status Bar */
     #status-bar {
       background: #0d1424;
       border-bottom: 1px solid var(--border);
@@ -94,7 +91,6 @@
       z-index: 25;
     }
 
-    /* Main Scene Stage */
     #stage {
       position: relative;
       flex: 1;
@@ -103,7 +99,6 @@
       flex-direction: column;
     }
 
-    /* Scene 1: Desk / Chat View */
     #desk-scene {
       position: relative;
       flex: 1;
@@ -113,7 +108,6 @@
         radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.12), transparent 45%),
         radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1), transparent 45%),
         var(--bg);
-      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     #chat-box {
@@ -171,7 +165,6 @@
     .tag-book { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
     .tag-fast { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
 
-    /* Scene 2: Big Library Overlay */
     #library-scene {
       position: absolute;
       inset: 0;
@@ -185,9 +178,7 @@
       animation: sceneEnter 0.4s ease;
     }
 
-    #library-scene.active {
-      display: flex;
-    }
+    #library-scene.active { display: flex; }
 
     @keyframes sceneEnter {
       from { opacity: 0; transform: scale(1.03); }
@@ -223,7 +214,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Bookshelf Wall */
     .shelves-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -284,7 +274,6 @@
       z-index: 10;
     }
 
-    /* Picked Book Spotlight Card */
     #picked-book-card {
       display: none;
       max-width: 760px;
@@ -299,9 +288,7 @@
       animation: fadeSlide 0.35s ease;
     }
 
-    #picked-book-card.visible {
-      display: block;
-    }
+    #picked-book-card.visible { display: block; }
 
     .book-title {
       font-size: 16px;
@@ -319,657 +306,9 @@
       white-space: pre-wrap;
     }
 
-    /* Interactive Bot Character */
     #bot-actor {
       position: fixed;
       bottom: 92px;
       right: 28px;
       width: 122px;
-      z-index: 40;
-      cursor: grab;
-      user-select: none;
-      transition: left 0.55s ease, top 0.55s ease, right 0.55s ease, bottom 0.55s ease;
-    }
-    #bot-actor:active { cursor: grabbing; }
-
-    #bot-bubble {
-      background: #1e293b;
-      border: 1px solid #475569;
-      color: #f8fafc;
-      font-size: 11px;
-      padding: 6px 9px;
-      border-radius: 9px;
-      margin-bottom: 5px;
-      text-align: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
-    }
-
-    #bot-svg {
-      width: 92px;
-      height: 92px;
-      display: block;
-      margin: 0 auto;
-      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.5));
-      animation: bobIdle 2.8s ease-in-out infinite;
-    }
-
-    @keyframes bobIdle {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-
-    .bot-hunting #bot-svg {
-      animation: huntWiggle 0.45s ease-in-out infinite;
-    }
-
-    @keyframes huntWiggle {
-      0%, 100% { transform: translateY(-4px) rotate(-6deg); }
-      50% { transform: translateY(-10px) rotate(6deg); }
-    }
-
-    .bot-celebrate #bot-svg {
-      animation: hopSpin 0.65s ease;
-    }
-
-    @keyframes hopSpin {
-      0% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.18) translateY(-14px) rotate(180deg); }
-      100% { transform: scale(1) rotate(360deg); }
-    }
-
-    /* Quick Prompt Strip + Always-Visible Messaging Bar */
-    #composer-wrap {
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      padding: 8px 16px 12px 16px;
-      z-index: 35;
-    }
-
-    .quick-chips {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      max-width: 880px;
-      margin: 0 auto 8px auto;
-    }
-
-    .chip {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 11.5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .chip:hover { color: var(--text); border-color: var(--accent); }
-
-    #message-form {
-      display: flex;
-      gap: 8px;
-      max-width: 880px;
-      margin: 0 auto;
-    }
-
-    #message-input {
-      flex: 1;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 14px;
-      font-size: 14px;
-      outline: none;
-    }
-    #message-input:focus { border-color: var(--accent); }
-
-    #send-btn {
-      padding: 0 20px;
-      border-radius: 9px;
-      font-size: 14px;
-    }
-
-    @media (max-width: 760px) {
-      .shelves-grid { grid-template-columns: repeat(2, 1fr); }
-      #bot-actor { width: 96px; bottom: 110px; right: 12px; }
-      #bot-svg { width: 72px; height: 72px; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="brand">
-      <span>🏛️ Grand Library AI & Lawyer Bot</span>
-    </div>
-    <div class="controls">
-      <select id="engine-select" title="Choose AI Engine">
-        <option value="groq">☁️ Groq Cloud API</option>
-        <option value="offline">🔌 Offline WebLLM (Browser)</option>
-      </select>
-
-      <select id="persona-select" title="Choose Persona">
-        <option value="general">📚 Scholar & Assistant</option>
-        <option value="lawyer">⚖️ Lawyer & Legal Agent</option>
-      </select>
-
-      <select id="model-select" title="Groq Model">
-        <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
-        <option value="openai/gpt-oss-120b">GPT-OSS 120B</option>
-        <option value="llama-3.1-8b-instant">Llama 3.1 8B</option>
-      </select>
-
-      <label class="file-btn ghost" title="Attach a document or contract">
-        📎 File
-        <input type="file" id="file-input" accept=".txt,.md,.json,.csv" hidden />
-      </label>
-
-      <input type="password" id="api-key" placeholder="Groq Key (gsk_...)" />
-      <button type="button" class="ghost" id="clear-btn">Clear</button>
-    </div>
-  </header>
-
-  <div id="status-bar">
-    <span id="status-text">Ready. Supports #key=... in URL (auto-saved locally) or typing your key above.</span>
-    <span id="file-status">No file attached</span>
-  </div>
-
-  <div id="stage">
-    <!-- DESK VIEW -->
-    <section id="desk-scene">
-      <div id="chat-box">
-        <div class="msg assistant">
-          <span class="tag tag-fast">READY</span>
-          Hey! Ask me a quick question for a direct reply, or ask a <b>hard / deep-thinking question</b> (like legal analysis, complex trade-offs, system architecture, or "why/how does X work in depth?") and I will rush into the <b>Grand Library</b>, search the shelves, pick a random volume, and read what I found!
-        </div>
-      </div>
-    </section>
-
-    <!-- BIG LIBRARY SCENE (Appears for hard / deep questions) -->
-    <section id="library-scene" aria-label="Grand Library Search Scene">
-      <div class="library-top">
-        <div class="library-banner">
-          <span id="library-badge" class="found-pill" style="background:#f59e0b;">SEARCHING ARCHIVES</span>
-          <span id="library-status">Entering the Grand Library & scanning shelves...</span>
-        </div>
-        <button type="button" class="gold" id="back-to-desk-btn">Back to Chat Desk</button>
-      </div>
-
-      <div class="shelves-grid" id="shelves-grid"></div>
-
-      <div id="picked-book-card">
-        <div class="book-title" id="picked-book-title">📖 Found Book</div>
-        <div class="book-excerpt" id="picked-book-excerpt">Reading...</div>
-      </div>
-    </section>
-  </div>
-
-  <!-- INTERACTIVE BOT -->
-  <div id="bot-actor" title="Click me to spin/talk or drag me anywhere!">
-    <div id="bot-bubble">Ask me something quick or hard!</div>
-    <svg id="bot-svg" viewBox="0 0 120 120">
-      <line x1="60" y1="10" x2="60" y2="25" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
-      <circle id="antenna-bulb" cx="60" cy="9" r="6" fill="#38bdf8" />
-      <g id="lawyer-crest" style="display:none;">
-        <rect x="35" y="16" width="50" height="11" rx="4" fill="#f59e0b" />
-        <text x="60" y="24" font-size="8" text-anchor="middle" fill="#090e1a" font-weight="800">⚖️ LAW</text>
-      </g>
-      <rect x="26" y="26" width="68" height="46" rx="15" fill="#1e293b" stroke="#60a5fa" stroke-width="3" />
-      <rect x="34" y="35" width="52" height="26" rx="9" fill="#090e1a" />
-      <circle id="eye-l" cx="48" cy="48" r="5" fill="#38bdf8" />
-      <circle id="eye-r" cx="72" cy="48" r="5" fill="#38bdf8" />
-      <path d="M 51 55 Q 60 61 69 55" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" />
-      <rect x="38" y="76" width="44" height="25" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2.5" />
-      <path d="M 36 82 Q 17 86 21 70" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round" />
-      <path d="M 84 82 Q 103 86 99 70" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round" />
-      <polygon points="50,102 70,102 60,115" fill="#3b82f6" />
-    </svg>
-  </div>
-
-  <!-- MESSAGING BAR -->
-  <div id="composer-wrap">
-    <div class="quick-chips">
-      <button type="button" class="chip" data-prompt="What is 15 * 24 in one line?">⚡ Quick Question</button>
-      <button type="button" class="chip" data-prompt="Analyze the legal risks of a broad non-compete and unilateral termination clause in a contract, and explain how to negotiate fairer terms.">📚 Hard Legal Question (Library)</button>
-      <button type="button" class="chip" data-prompt="Compare event-driven microservices vs modular monoliths for high-throughput data pipelines and explain the trade-offs in depth.">🧠 Hard Architecture Question (Library)</button>
-    </div>
-    <form id="message-form">
-      <input
-        type="text"
-        id="message-input"
-        placeholder="Type a message... (Hard/deep questions trigger the Grand Library search)"
-        autocomplete="off"
-        required
-      />
-      <button type="submit" id="send-btn">Send</button>
-    </form>
-  </div>
-
-  <script type="module">
-    import * as webllm from "https://esm.run/@mlc-ai/web-llm";
-
-    // DOM elements
-    const chatBox = document.getElementById("chat-box");
-    const messageForm = document.getElementById("message-form");
-    const messageInput = document.getElementById("message-input");
-    const sendBtn = document.getElementById("send-btn");
-    const engineSelect = document.getElementById("engine-select");
-    const personaSelect = document.getElementById("persona-select");
-    const modelSelect = document.getElementById("model-select");
-    const apiKeyInput = document.getElementById("api-key");
-    const fileInput = document.getElementById("file-input");
-    const fileStatus = document.getElementById("file-status");
-    const statusText = document.getElementById("status-text");
-    const clearBtn = document.getElementById("clear-btn");
-
-    const libraryScene = document.getElementById("library-scene");
-    const shelvesGrid = document.getElementById("shelves-grid");
-    const libraryBadge = document.getElementById("library-badge");
-    const libraryStatus = document.getElementById("library-status");
-    const pickedBookCard = document.getElementById("picked-book-card");
-    const pickedBookTitle = document.getElementById("picked-book-title");
-    const pickedBookExcerpt = document.getElementById("picked-book-excerpt");
-    const backToDeskBtn = document.getElementById("back-to-desk-btn");
-
-    const botActor = document.getElementById("bot-actor");
-    const botBubble = document.getElementById("bot-bubble");
-    const antennaBulb = document.getElementById("antenna-bulb");
-    const lawyerCrest = document.getElementById("lawyer-crest");
-    const eyeL = document.getElementById("eye-l");
-    const eyeR = document.getElementById("eye-r");
-
-    const LIBRARY_VOLUMES = [
-      { title: "Vol. XIV — Jurisprudence, Contracts & Remedies", shelf: "Legal Folio" },
-      { title: "Vol. IX — Systems Architecture & Distributed Trade-offs", shelf: "Engineering" },
-      { title: "Vol. XXII — First Principles, Logic & Critical Reasoning", shelf: "Philosophy" },
-      { title: "Vol. III — Statutory Interpretation & Risk Clauses", shelf: "Case Law" },
-      { title: "Vol. XVII — Applied Strategy, Economics & Decision Theory", shelf: "Strategy" },
-      { title: "Vol. XXXI — Compendium of Deep Explanations & Edge Cases", shelf: "Reference" }
-    ];
-
-    const SHELF_SECTIONS = [
-      { label: "Legal & Statutes", colors: ["#b45309", "#92400e", "#d97706", "#78350f", "#f59e0b", "#b45309"] },
-      { label: "Deep Systems", colors: ["#1d4ed8", "#1e40af", "#2563eb", "#1e3a8a", "#3b82f6", "#1d4ed8"] },
-      { label: "Logic & Ethics", colors: ["#047857", "#065f46", "#059669", "#064e3b", "#10b981", "#047857"] },
-      { label: "Rare Archives", colors: ["#6d28d9", "#5b21b6", "#7c3aed", "#4c1d95", "#8b5cf6", "#6d28d9"] }
-    ];
-
-    let conversation = [];
-    let offlineEngine = null;
-    let attachedFileName = "";
-    let attachedFileContent = "";
-
-    // Build visual bookshelves
-    function renderShelves() {
-      shelvesGrid.innerHTML = "";
-      SHELF_SECTIONS.forEach((sec, sIdx) => {
-        const shelfDiv = document.createElement("div");
-        shelfDiv.className = "bookshelf";
-        shelfDiv.innerHTML = `<div class="shelf-label">${sec.label}</div>`;
-        const rowDiv = document.createElement("div");
-        rowDiv.className = "books-row";
-
-        sec.colors.forEach((color, bIdx) => {
-          const book = document.createElement("div");
-          book.className = "book";
-          book.dataset.id = `${sIdx}-${bIdx}`;
-          book.style.background = `linear-gradient(90deg, ${color}, #0f172a 14%, ${color} 20%, ${color})`;
-          rowDiv.appendChild(book);
-        });
-
-        shelfDiv.appendChild(rowDiv);
-        shelvesGrid.appendChild(shelfDiv);
-      });
-    }
-    renderShelves();
-
-    // Load Groq API key from #key=... hash (stayed client-side, never sent to server) or localStorage
-    const hashMatch = window.location.hash.match(/key=([^&]+)/);
-    if (hashMatch && hashMatch[1]) {
-      const decodedKey = decodeURIComponent(hashMatch[1].trim());
-      localStorage.setItem("groq_api_key", decodedKey);
-      history.replaceState(null, "", window.location.pathname + window.location.search);
-    }
-
-    apiKeyInput.value = localStorage.getItem("groq_api_key") || "";
-    apiKeyInput.addEventListener("input", () => {
-      localStorage.setItem("groq_api_key", apiKeyInput.value.trim());
-    });
-
-    // Quick chips
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        messageInput.value = chip.dataset.prompt;
-        messageInput.focus();
-      });
-    });
-
-    // Persona toggle
-    personaSelect.addEventListener("change", () => {
-      const isLawyer = personaSelect.value === "lawyer";
-      lawyerCrest.style.display = isLawyer ? "block" : "none";
-      botBubble.textContent = isLawyer ? "⚖️ Lawyer mode ready!" : "📚 Scholar mode ready!";
-    });
-
-    // File upload
-    fileInput.addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      attachedFileName = file.name;
-      attachedFileContent = await file.text();
-      fileStatus.textContent = `📎 ${file.name} (${attachedFileContent.length} chars)`;
-      botBubble.textContent = `Read "${file.name}" into memory!`;
-    });
-
-    // Clear chat
-    clearBtn.addEventListener("click", () => {
-      conversation = [];
-      chatBox.innerHTML = "";
-      pickedBookCard.classList.remove("visible");
-      libraryScene.classList.remove("active");
-      botBubble.textContent = "Fresh slate! Ask away.";
-    });
-
-    backToDeskBtn.addEventListener("click", () => {
-      libraryScene.classList.remove("active");
-      botActor.classList.remove("bot-hunting");
-      botActor.style.left = "auto";
-      botActor.style.top = "auto";
-      botActor.style.right = "28px";
-      botActor.style.bottom = "92px";
-      botBubble.textContent = "Back at the chat desk!";
-    });
-
-    // Eye blink
-    setInterval(() => {
-      eyeL.setAttribute("r", "1");
-      eyeR.setAttribute("r", "1");
-      setTimeout(() => {
-        eyeL.setAttribute("r", "5");
-        eyeR.setAttribute("r", "5");
-      }, 150);
-    }, 3600);
-
-    // Click & drag bot
-    const BOT_LINES = [
-      "Hard questions send me to the Grand Library!",
-      "Easy questions get instant answers right here!",
-      "Drag me anywhere or switch to Lawyer mode!",
-      "I pick a random book when deep thinking is needed."
-    ];
-
-    let dragged = false;
-    let isDragging = false;
-    let dx = 0;
-    let dy = 0;
-
-    botActor.addEventListener("mousedown", (e) => {
-      isDragging = true;
-      dragged = false;
-      const rect = botActor.getBoundingClientRect();
-      dx = e.clientX - rect.left;
-      dy = e.clientY - rect.top;
-    });
-
-    window.addEventListener("mousemove", (e) => {
-      if (!isDragging) return;
-      dragged = true;
-      botActor.style.left = `${e.clientX - dx}px`;
-      botActor.style.top = `${e.clientY - dy}px`;
-      botActor.style.right = "auto";
-      botActor.style.bottom = "auto";
-    });
-
-    window.addEventListener("mouseup", () => {
-      if (!isDragging) return;
-      isDragging = false;
-      if (!dragged) {
-        botActor.classList.remove("bot-celebrate");
-        void botActor.offsetWidth;
-        botActor.classList.add("bot-celebrate");
-        botBubble.textContent = BOT_LINES[Math.floor(Math.random() * BOT_LINES.length)];
-      }
-    });
-
-    // Determine whether a question requires hard thinking / library search
-    function requiresHardThinking(prompt) {
-      if (personaSelect.value === "lawyer") return true;
-      const clean = prompt.trim();
-      if (clean.length > 95) return true;
-      const hardKeywords = [
-        "analyze", "analysis", "compare", "trade-off", "tradeoff", "architecture",
-        "strategy", "explain why", "explain how", "in depth", "deep dive", "legal",
-        "law", "contract", "clause", "liability", "rights", "debug", "optimize",
-        "design", "pros and cons", "difference between", "step by step", "complex",
-        "hard", "difficult", "research", "evaluate"
-      ];
-      const lower = clean.toLowerCase();
-      return hardKeywords.some((kw) => lower.includes(kw));
-    }
-
-    // Animate searching the library, then picking a random book
-    async function runLibrarySearchSequence(prompt) {
-      pickedBookCard.classList.remove("visible");
-      libraryBadge.textContent = "SEARCHING ARCHIVES";
-      libraryBadge.style.background = "#f59e0b";
-      libraryBadge.style.color = "#090e1a";
-      libraryStatus.textContent = `Bot entered the Grand Library to investigate: "${prompt.slice(0, 70)}${prompt.length > 70 ? "..." : ""}"`;
-      libraryScene.classList.add("active");
-      botActor.classList.add("bot-hunting");
-      antennaBulb.setAttribute("fill", "#f59e0b");
-
-      const books = Array.from(document.querySelectorAll(".book"));
-      books.forEach((b) => b.classList.remove("scanning", "chosen"));
-
-      const waypoints = [
-        { left: "18%", top: "28%" },
-        { left: "44%", top: "26%" },
-        { left: "68%", top: "32%" },
-        { left: "32%", top: "45%" },
-        { left: "58%", top: "44%" }
-      ];
-
-      for (let i = 0; i < 14; i++) {
-        const wp = waypoints[i % waypoints.length];
-        botActor.style.left = wp.left;
-        botActor.style.top = wp.top;
-        botActor.style.right = "auto";
-        botActor.style.bottom = "auto";
-
-        const randomBook = books[Math.floor(Math.random() * books.length)];
-        books.forEach((b) => b.classList.remove("scanning"));
-        randomBook.classList.add("scanning");
-        botBubble.textContent = "Scanning shelves...";
-        libraryStatus.textContent = `Scanning shelf ${randomBook.dataset.id}... still searching...`;
-        await new Promise((r) => setTimeout(r, 240));
-      }
-
-      books.forEach((b) => b.classList.remove("scanning"));
-      const chosenBook = books[Math.floor(Math.random() * books.length)];
-      chosenBook.classList.add("chosen");
-      const volume = LIBRARY_VOLUMES[Math.floor(Math.random() * LIBRARY_VOLUMES.length)];
-
-      botActor.classList.remove("bot-hunting");
-      botActor.classList.add("bot-celebrate");
-      antennaBulb.setAttribute("fill", "#10b981");
-      botBubble.textContent = "Found it! Reading now...";
-
-      libraryBadge.textContent = "FOUND IT!";
-      libraryBadge.style.background = "#10b981";
-      libraryBadge.style.color = "#042f2e";
-      libraryStatus.textContent = `Found ${volume.title} (${volume.shelf}) — reading pages now...`;
-
-      pickedBookTitle.textContent = `📖 ${volume.title} — [${volume.shelf}]`;
-      pickedBookExcerpt.textContent = "Opening book and extracting key answer...";
-      pickedBookCard.classList.add("visible");
-
-      return volume;
-    }
-
-    function appendChatMessage(role, text, tags = []) {
-      const div = document.createElement("div");
-      div.className = `msg ${role}`;
-
-      tags.forEach((t) => {
-        const span = document.createElement("span");
-        span.className = `tag ${t.className}`;
-        span.textContent = t.label;
-        div.appendChild(span);
-      });
-
-      const body = document.createElement("div");
-      body.textContent = text;
-      div.appendChild(body);
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
-      return body;
-    }
-
-    function buildSystemPrompt(isHard, chosenVolume) {
-      const isLawyer = personaSelect.value === "lawyer";
-      let prompt = isLawyer
-        ? `You are a thorough Legal Analyst & Counsel Bot. Structure answers clearly with: **Core Answer**, **Legal Issues & Risks**, **Applicable Principles**, and **Actionable Next Steps**. Include a brief note that this is legal information, not formal legal representation.`
-        : isHard
-          ? `You are a deep-thinking scholar bot reading from ${chosenVolume ? chosenVolume.title : "the Grand Library"}. Give a clear, well-reasoned, structured answer that directly addresses complexity, trade-offs, and nuances.`
-          : `You are a crisp, direct assistant. Answer simple and routine questions concisely and accurately without unnecessary fluff.`;
-
-      if (attachedFileContent) {
-        prompt += `\n\n[ATTACHED FILE: ${attachedFileName}]\n${attachedFileContent.slice(0, 24000)}`;
-      }
-      return prompt;
-    }
-
-    // Offline WebLLM loader
-    async function ensureOfflineEngine() {
-      if (offlineEngine) return offlineEngine;
-      if (!navigator.gpu) {
-        throw new Error("WebGPU is not supported in this browser. Switch to Groq Cloud API.");
-      }
-      sendBtn.disabled = true;
-      statusText.textContent = "Downloading offline WebLLM model (cached after first download)...";
-      offlineEngine = await webllm.CreateMLCEngine("Llama-3.2-3B-Instruct-q4f16_1-MLC", {
-        initProgressCallback: (report) => {
-          statusText.textContent = report.text;
-        }
-      });
-      statusText.textContent = "Offline WebLLM ready.";
-      sendBtn.disabled = false;
-      return offlineEngine;
-    }
-
-    engineSelect.addEventListener("change", async () => {
-      const isOffline = engineSelect.value === "offline";
-      apiKeyInput.style.display = isOffline ? "none" : "inline-block";
-      modelSelect.style.display = isOffline ? "none" : "inline-block";
-      if (isOffline) {
-        try {
-          await ensureOfflineEngine();
-        } catch (err) {
-          statusText.textContent = err.message;
-        }
-      } else {
-        statusText.textContent = "Groq Cloud API selected.";
-      }
-    });
-
-    // Submit handler
-    messageForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const prompt = messageInput.value.trim();
-      if (!prompt) return;
-
-      const engine = engineSelect.value;
-      const isLawyer = personaSelect.value === "lawyer";
-      const isHard = requiresHardThinking(prompt);
-
-      if (engine === "groq" && !apiKeyInput.value.trim()) {
-        alert("Please enter your Groq API key (gsk_...) in the top bar or via #key=...");
-        return;
-      }
-
-      messageInput.value = "";
-      sendBtn.disabled = true;
-
-      appendChatMessage("user", prompt);
-      conversation.push({ role: "user", content: prompt });
-
-      let chosenVolume = null;
-      if (isHard) {
-        chosenVolume = await runLibrarySearchSequence(prompt);
-      } else {
-        botBubble.textContent = "Quick answer coming up...";
-        antennaBulb.setAttribute("fill", "#38bdf8");
-      }
-
-      const tags = [];
-      if (isLawyer) tags.push({ className: "tag-lawyer", label: "⚖️ LAWYER AGENT" });
-      if (isHard && chosenVolume) tags.push({ className: "tag-book", label: `📖 ${chosenVolume.title}` });
-      else tags.push({ className: "tag-fast", label: "⚡ DIRECT ANSWER" });
-
-      const replyBody = appendChatMessage("assistant", "Thinking...", tags);
-
-      try {
-        const messages = [
-          { role: "system", content: buildSystemPrompt(isHard, chosenVolume) },
-          ...conversation
-        ];
-
-        let finalAnswer = "";
-
-        if (engine === "groq") {
-          const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${apiKeyInput.value.trim()}`,
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              model: modelSelect.value,
-              messages,
-              temperature: isLawyer ? 0.25 : isHard ? 0.5 : 0.3
-            })
-          });
-
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error?.message || "Groq API request failed.");
-          finalAnswer = data.choices[0].message.content || "";
-          replyBody.textContent = finalAnswer;
-        } else {
-          const eng = await ensureOfflineEngine();
-          replyBody.textContent = "";
-          const stream = await eng.chat.completions.create({
-            messages,
-            stream: true,
-            temperature: isLawyer ? 0.25 : 0.5
-          });
-          for await (const chunk of stream) {
-            finalAnswer += chunk.choices[0]?.delta?.content || "";
-            replyBody.textContent = finalAnswer;
-            chatBox.scrollTop = chatBox.scrollHeight;
-          }
-        }
-
-        conversation.push({ role: "assistant", content: finalAnswer });
-
-        if (isHard && chosenVolume) {
-          pickedBookExcerpt.textContent = finalAnswer;
-          libraryStatus.textContent = `Finished reading "${chosenVolume.title}" — answer posted to chat.`;
-          botBubble.textContent = "Read the book & answered!";
-        } else {
-          botBubble.textContent = "Answered!";
-        }
-      } catch (err) {
-        replyBody.textContent = `Error: ${err.message}`;
-        if (isHard) {
-          pickedBookExcerpt.textContent = `Could not finish reading: ${err.message}`;
-        }
-        botBubble.textContent = "Hit an error—check key/connection.";
-      } finally {
-        sendBtn.disabled = false;
-        chatBox.scrollTop = chatBox.scrollHeight;
-        messageInput.focus();
-      }
-    });
-  </script>
-</body>
-</html>
+      z-index:
