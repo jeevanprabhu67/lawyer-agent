@@ -174,6 +174,24 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .history-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .new-chat-plus-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     #history-list {
       display: flex;
       flex-direction: column;
@@ -663,6 +681,7 @@
     </div>
 
     <div class="controls">
+      <button type="button" id="new-chat-btn" title="Create a new chat">+</button>
       <button type="button" class="ghost" id="toggle-history-btn" title="Show or hide saved chat history">History</button>
 
       <div class="mode-toggle" title="Choose Normal (brief) or Deep Search (Grand Library book hunt)">
@@ -706,7 +725,10 @@
     <aside id="history-sidebar" aria-label="Saved Chat History">
       <div class="history-header">
         <span>Saved Chat History</span>
-        <span id="history-count">0</span>
+        <div class="history-header-actions">
+          <button type="button" class="new-chat-plus-btn" id="sidebar-new-chat-btn" title="Create a new chat">+</button>
+          <span id="history-count">0</span>
+        </div>
       </div>
       <div id="history-list"></div>
     </aside>
@@ -791,6 +813,8 @@
 
     const historySidebar = document.getElementById("history-sidebar");
     const toggleHistoryBtn = document.getElementById("toggle-history-btn");
+    const newChatBtn = document.getElementById("new-chat-btn");
+    const sidebarNewChatBtn = document.getElementById("sidebar-new-chat-btn");
     const historyList = document.getElementById("history-list");
     const historyCount = document.getElementById("history-count");
 
@@ -860,6 +884,18 @@
       historySidebar.classList.toggle("collapsed");
     });
 
+    function startNewChat() {
+      chatBox.innerHTML = "";
+      pickedBookCard.classList.remove("visible");
+      libraryScene.classList.remove("active");
+      messageInput.value = "";
+      messageInput.focus();
+      botBubble.textContent = "New chat started!";
+    }
+
+    newChatBtn.addEventListener("click", startNewChat);
+    sidebarNewChatBtn.addEventListener("click", startNewChat);
+
     function deleteChatEntry(entryId) {
       chatEntries = chatEntries.filter((item) => item.id !== entryId);
       saveHistory();
@@ -895,7 +931,11 @@
         label.appendChild(document.createTextNode(entry.content.replace(/\s+/g, " ").trim()));
 
         label.addEventListener("click", () => {
-          const targetRow = chatBox.querySelector(`.msg-row[data-entry-id="${entry.id}"]`);
+          let targetRow = chatBox.querySelector(`.msg-row[data-entry-id="${entry.id}"]`);
+          if (!targetRow) {
+            appendChatMessage(entry.role, entry.content, entry.tags || [], entry.id, true);
+            targetRow = chatBox.querySelector(`.msg-row[data-entry-id="${entry.id}"]`);
+          }
           targetRow?.scrollIntoView({ behavior: "smooth", block: "center" });
         });
 
