@@ -75,6 +75,20 @@
       align-items: center;
     }
 
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
     select, input[type="password"], button, label.file-btn {
       background: var(--panel-2);
       color: var(--text);
@@ -141,7 +155,7 @@
       z-index: 30;
     }
 
-    /* Layout with Saved Chat History Sidebar */
+    /* Layout with Saved Chat Sessions Sidebar */
     #main-layout {
       display: flex;
       flex: 1;
@@ -149,7 +163,7 @@
     }
 
     #history-sidebar {
-      width: 270px;
+      width: 285px;
       background: #0c1322;
       border-right: 1px solid var(--border);
       padding: 12px;
@@ -170,7 +184,7 @@
       font-size: 12px;
       font-weight: 700;
       color: #cbd5e1;
-      padding-bottom: 6px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -180,14 +194,13 @@
       gap: 6px;
     }
 
-    .new-chat-plus-btn {
+    .new-chat-btn {
       background: var(--accent);
       color: #fff;
       border: none;
       border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 14px;
-      line-height: 1.2;
+      padding: 4px 9px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -195,55 +208,77 @@
     #history-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       max-height: calc(100vh - 210px);
       overflow-y: auto;
     }
 
-    .history-item {
+    .session-card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 9px;
+      border-radius: 9px;
+      padding: 9px 10px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 6px;
-      font-size: 12px;
+      gap: 8px;
       cursor: pointer;
     }
 
-    .history-item:hover {
+    .session-card:hover {
       border-color: var(--accent);
     }
 
-    .history-item-text {
+    .session-card.active {
+      border-color: #60a5fa;
+      background: #162138;
+    }
+
+    .session-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .session-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f1f5f9;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      color: #e2e8f0;
-      flex: 1;
+      margin-bottom: 3px;
     }
 
-    .history-item-role {
+    .session-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .session-badge {
       font-size: 10px;
       font-weight: 700;
-      color: var(--muted);
-      margin-right: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
     }
 
-    .history-del-btn {
+    .session-del-btn {
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
       border-radius: 5px;
-      padding: 2px 6px;
+      padding: 3px 7px;
       font-size: 11px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    .history-del-btn:hover {
+    .session-del-btn:hover {
       background: rgba(239, 68, 68, 0.35);
       color: #fff;
     }
@@ -267,9 +302,27 @@
         var(--bg);
     }
 
+    .active-chat-banner {
+      max-width: 900px;
+      width: 100%;
+      margin: 14px auto 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .active-chat-title {
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
     #chat-box {
       flex: 1;
-      padding: 20px 20px 44px 20px;
+      padding: 14px 20px 44px 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -681,52 +734,64 @@
     </div>
 
     <div class="controls">
-      <button type="button" id="new-chat-btn" title="Create a new chat">+</button>
-      <button type="button" class="ghost" id="toggle-history-btn" title="Show or hide saved chat history">History</button>
+      <button type="button" id="new-chat-btn" title="Create a new chat session">+ New Chat</button>
+      <button type="button" class="ghost" id="toggle-history-btn" title="Show or hide saved chats">Saved Chats</button>
 
-      <div class="mode-toggle" title="Choose Normal (brief) or Deep Search (Grand Library book hunt)">
-        <button type="button" class="mode-btn active-normal" id="mode-normal-btn">Normal</button>
-        <button type="button" class="mode-btn" id="mode-deep-btn">Deep Search</button>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Search Mode</span>
+        <div class="mode-toggle" title="Choose Normal (brief) or Deep Search (Grand Library book hunt)">
+          <button type="button" class="mode-btn active-normal" id="mode-normal-btn">Normal</button>
+          <button type="button" class="mode-btn" id="mode-deep-btn">Deep Search</button>
+        </div>
       </div>
 
-      <select id="engine-select" title="Choose AI Engine">
-        <option value="groq">Groq Cloud API</option>
-        <option value="offline">Offline WebLLM (Browser)</option>
-      </select>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Engine</span>
+        <select id="engine-select" title="Choose AI Engine">
+          <option value="groq">Groq Cloud API</option>
+          <option value="offline">Offline WebLLM (Browser)</option>
+        </select>
+      </div>
 
-      <select id="persona-select" title="Choose Agent Persona">
-        <option value="general">Scholar & Assistant</option>
-        <option value="lawyer">Lawyer & Legal Agent</option>
-      </select>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Role</span>
+        <select id="persona-select" title="Choose Agent Persona">
+          <option value="general">Scholar & Assistant</option>
+          <option value="lawyer">Lawyer & Legal Agent</option>
+        </select>
+      </div>
 
-      <select id="model-select" title="Groq Model">
-        <option value="openai/gpt-oss-120b">GPT-OSS 120B (Deep)</option>
-        <option value="openai/gpt-oss-20b">GPT-OSS 20B (Fast)</option>
-        <option value="qwen/qwen3.8-27b">Qwen 3.8 27B</option>
-      </select>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Model</span>
+        <select id="model-select" title="Groq Model">
+          <option value="openai/gpt-oss-120b">GPT-OSS 120B (Deep)</option>
+          <option value="openai/gpt-oss-20b">GPT-OSS 20B (Fast)</option>
+          <option value="qwen/qwen3.8-27b">Qwen 3.8 27B</option>
+        </select>
+      </div>
 
       <label class="file-btn ghost" title="Attach a document or contract">
-        File
+        Attach File
         <input type="file" id="file-input" accept=".txt,.md,.json,.csv" hidden />
       </label>
 
-      <input type="password" id="api-key" placeholder="Groq Key (gsk_...)" />
-      <button type="button" class="danger" id="delete-all-btn" title="Delete all chat history">Delete All</button>
+      <input type="password" id="api-key" placeholder="Groq API Key (gsk_...)" />
+      <button type="button" class="danger" id="delete-all-btn" title="Delete all saved chat sessions">Delete All Chats</button>
     </div>
   </header>
 
   <div id="status-bar">
-    <span id="status-text">Tip: Highlight any text, right-click, and click "Ask Agent" — the bot will bring a magnifying glass to read it!</span>
-    <span id="file-status">No file attached</span>
+    <span id="status-text">Ready — Highlight text & right-click -> Ask Agent, or click + New Chat to start a session.</span>
+    <span id="file-status">Attachment: None</span>
   </div>
 
   <div id="main-layout">
-    <!-- SAVED CHAT HISTORY PANEL -->
-    <aside id="history-sidebar" aria-label="Saved Chat History">
+    <!-- SAVED CHAT SESSIONS PANEL -->
+    <aside id="history-sidebar" aria-label="Saved Chat Sessions">
       <div class="history-header">
-        <span>Saved Chat History</span>
+        <span>Saved Chat Sessions</span>
         <div class="history-header-actions">
-          <button type="button" class="new-chat-plus-btn" id="sidebar-new-chat-btn" title="Create a new chat">+</button>
+          <button type="button" class="new-chat-btn" id="sidebar-new-chat-btn" title="Create a new chat session">+ New Chat</button>
           <span id="history-count">0</span>
         </div>
       </div>
@@ -735,6 +800,10 @@
 
     <div id="stage">
       <section id="desk-scene">
+        <div class="active-chat-banner">
+          <span>Active Session: <span class="active-chat-title" id="active-session-title">New Chat</span></span>
+          <span id="active-session-meta">0 messages</span>
+        </div>
         <div id="chat-box"></div>
       </section>
 
@@ -809,7 +878,7 @@
   <script type="module">
     import * as webllm from "https://esm.run/@mlc-ai/web-llm";
 
-    const HISTORY_STORAGE_KEY = "grand_library_chat_history_v1";
+    const SESSIONS_STORAGE_KEY = "grand_library_chat_sessions_v1";
 
     const historySidebar = document.getElementById("history-sidebar");
     const toggleHistoryBtn = document.getElementById("toggle-history-btn");
@@ -817,6 +886,8 @@
     const sidebarNewChatBtn = document.getElementById("sidebar-new-chat-btn");
     const historyList = document.getElementById("history-list");
     const historyCount = document.getElementById("history-count");
+    const activeSessionTitleEl = document.getElementById("active-session-title");
+    const activeSessionMetaEl = document.getElementById("active-session-meta");
 
     const chatBox = document.getElementById("chat-box");
     const messageForm = document.getElementById("message-form");
@@ -872,7 +943,8 @@
     ];
 
     let searchMode = "normal";
-    let chatEntries = []; // { id, role, content, tags }
+    let sessions = []; // { id, title, persona, createdAt, messages: [{ id, role, content, tags }] }
+    let activeSessionId = null;
     let offlineEngine = null;
     let attachedFileName = "";
     let attachedFileContent = "";
@@ -880,121 +952,208 @@
     let pendingSelectedText = "";
     let pendingSelectionRect = null;
 
-    toggleHistoryBtn.addEventListener("click", () => {
-      historySidebar.classList.toggle("collapsed");
-    });
+    function getActiveSession() {
+      return sessions.find((s) => s.id === activeSessionId) || null;
+    }
+
+    function createEmptySession(persona = personaSelect.value) {
+      return {
+        id: `sess_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        title: "New Chat Session",
+        persona,
+        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        messages: []
+      };
+    }
+
+    function saveSessions() {
+      try {
+        const nonEmpty = sessions.filter((s) => s.messages && s.messages.length > 0);
+        localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(nonEmpty));
+      } catch (err) {
+        console.warn("Could not save chat sessions:", err);
+      }
+      renderHistorySidebar();
+      updateActiveSessionBanner();
+    }
+
+    function updateActiveSessionBanner() {
+      const sess = getActiveSession();
+      if (!sess) {
+        activeSessionTitleEl.textContent = "New Chat Session";
+        activeSessionMetaEl.textContent = "0 messages";
+        return;
+      }
+      activeSessionTitleEl.textContent = sess.title;
+      const roleLabel = sess.persona === "lawyer" ? "Lawyer Agent" : "Scholar & Assistant";
+      activeSessionMetaEl.textContent = `${roleLabel} • ${sess.messages.length} message${sess.messages.length === 1 ? "" : "s"}`;
+    }
+
+    function renderActiveSessionMessages() {
+      chatBox.innerHTML = "";
+      const sess = getActiveSession();
+      if (!sess) return;
+      sess.messages.forEach((m) => {
+        appendChatMessageDom(m.role, m.content, m.tags || [], m.id, false);
+      });
+      updateActiveSessionBanner();
+    }
+
+    function selectSession(sessionId) {
+      activeSessionId = sessionId;
+      pickedBookCard.classList.remove("visible");
+      libraryScene.classList.remove("active");
+      renderActiveSessionMessages();
+      renderHistorySidebar();
+    }
 
     function startNewChat() {
+      const fresh = createEmptySession(personaSelect.value);
+      sessions.unshift(fresh);
+      activeSessionId = fresh.id;
       chatBox.innerHTML = "";
       pickedBookCard.classList.remove("visible");
       libraryScene.classList.remove("active");
       messageInput.value = "";
       messageInput.focus();
-      botBubble.textContent = "New chat started!";
+      updateActiveSessionBanner();
+      renderHistorySidebar();
+      botBubble.textContent = "New chat session ready!";
     }
 
-    newChatBtn.addEventListener("click", startNewChat);
-    sidebarNewChatBtn.addEventListener("click", startNewChat);
+    function deleteChatSession(sessionId) {
+      sessions = sessions.filter((s) => s.id !== sessionId);
+      saveSessions();
 
-    function deleteChatEntry(entryId) {
-      chatEntries = chatEntries.filter((item) => item.id !== entryId);
-      saveHistory();
-      const row = chatBox.querySelector(`.msg-row[data-entry-id="${entryId}"]`);
-      row?.remove();
-      renderHistorySidebar();
+      if (activeSessionId === sessionId) {
+        if (sessions.length > 0) {
+          selectSession(sessions[0].id);
+        } else {
+          startNewChat();
+        }
+      }
+    }
+
+    function deleteMessageInSession(msgId) {
+      const sess = getActiveSession();
+      if (!sess) return;
+      sess.messages = sess.messages.filter((m) => m.id !== msgId);
+      if (sess.messages.length === 0) {
+        deleteChatSession(sess.id);
+        return;
+      }
+      const firstUser = sess.messages.find((m) => m.role === "user");
+      if (firstUser) {
+        sess.title = firstUser.content.replace(/\s+/g, " ").trim().slice(0, 42);
+      }
+      saveSessions();
+      chatBox.querySelector(`.msg-row[data-entry-id="${msgId}"]`)?.remove();
+      updateActiveSessionBanner();
     }
 
     function renderHistorySidebar() {
       historyList.innerHTML = "";
-      historyCount.textContent = String(chatEntries.length);
+      const savedList = sessions.filter((s) => s.messages && s.messages.length > 0);
+      historyCount.textContent = String(savedList.length);
 
-      if (chatEntries.length === 0) {
+      if (savedList.length === 0) {
         const empty = document.createElement("div");
         empty.style.fontSize = "12px";
         empty.style.color = "#94a3b8";
         empty.style.padding = "6px";
-        empty.textContent = "No saved chats yet.";
+        empty.textContent = "No saved chat sessions yet. Send a message to save one.";
         historyList.appendChild(empty);
         return;
       }
 
-      chatEntries.forEach((entry) => {
-        const item = document.createElement("div");
-        item.className = "history-item";
+      savedList.forEach((sess) => {
+        const card = document.createElement("div");
+        card.className = `session-card ${sess.id === activeSessionId ? "active" : ""}`;
+        card.addEventListener("click", () => selectSession(sess.id));
 
-        const label = document.createElement("div");
-        label.className = "history-item-text";
-        const roleTag = document.createElement("span");
-        roleTag.className = "history-item-role";
-        roleTag.textContent = entry.role === "user" ? "YOU:" : "BOT:";
-        label.appendChild(roleTag);
-        label.appendChild(document.createTextNode(entry.content.replace(/\s+/g, " ").trim()));
+        const meta = document.createElement("div");
+        meta.className = "session-meta";
 
-        label.addEventListener("click", () => {
-          let targetRow = chatBox.querySelector(`.msg-row[data-entry-id="${entry.id}"]`);
-          if (!targetRow) {
-            appendChatMessage(entry.role, entry.content, entry.tags || [], entry.id, true);
-            targetRow = chatBox.querySelector(`.msg-row[data-entry-id="${entry.id}"]`);
-          }
-          targetRow?.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
+        const title = document.createElement("div");
+        title.className = "session-title";
+        title.textContent = sess.title;
+
+        const sub = document.createElement("div");
+        sub.className = "session-sub";
+
+        const badge = document.createElement("span");
+        badge.className = "session-badge";
+        badge.textContent = sess.persona === "lawyer" ? "Lawyer Chat" : "Scholar Chat";
+
+        const countSpan = document.createElement("span");
+        countSpan.textContent = `${sess.messages.length} msgs • ${sess.createdAt || ""}`;
+
+        sub.appendChild(badge);
+        sub.appendChild(countSpan);
+        meta.appendChild(title);
+        meta.appendChild(sub);
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
-        delBtn.className = "history-del-btn";
+        delBtn.className = "session-del-btn";
         delBtn.textContent = "Delete";
-        delBtn.title = "Delete saved chat";
+        delBtn.title = "Delete this saved chat session";
         delBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          deleteChatEntry(entry.id);
+          deleteChatSession(sess.id);
         });
 
-        item.appendChild(label);
-        item.appendChild(delBtn);
-        historyList.appendChild(item);
+        card.appendChild(meta);
+        card.appendChild(delBtn);
+        historyList.appendChild(card);
       });
     }
 
-    function saveHistory() {
+    function loadSessions() {
       try {
-        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(chatEntries));
+        const raw = localStorage.getItem(SESSIONS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            sessions = parsed.filter(
+              (s) => s && typeof s.id === "string" && Array.isArray(s.messages) && s.messages.length > 0
+            );
+          }
+        }
       } catch (err) {
-        console.warn("Could not save chat history:", err);
+        console.warn("Could not load saved chat sessions:", err);
+      }
+
+      if (sessions.length > 0) {
+        activeSessionId = sessions[0].id;
+        renderActiveSessionMessages();
+      } else {
+        const initial = createEmptySession(personaSelect.value);
+        sessions = [initial];
+        activeSessionId = initial.id;
+        updateActiveSessionBanner();
       }
       renderHistorySidebar();
     }
 
-    function loadHistory() {
-      try {
-        const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
-        if (!raw) {
-          renderHistorySidebar();
-          return;
-        }
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) return;
-        chatEntries = parsed.filter((m) => m && typeof m.content === "string" && (m.role === "user" || m.role === "assistant"));
-        chatBox.innerHTML = "";
-        chatEntries.forEach((entry) => {
-          appendChatMessage(entry.role, entry.content, entry.tags || [], entry.id, false);
-        });
-      } catch (err) {
-        console.warn("Could not load chat history:", err);
-      }
-      renderHistorySidebar();
-    }
+    toggleHistoryBtn.addEventListener("click", () => {
+      historySidebar.classList.toggle("collapsed");
+    });
+
+    newChatBtn.addEventListener("click", startNewChat);
+    sidebarNewChatBtn.addEventListener("click", startNewChat);
 
     function setSearchMode(mode) {
       searchMode = mode;
       if (mode === "normal") {
         modeNormalBtn.classList.add("active-normal");
         modeDeepBtn.classList.remove("active-deep");
-        statusText.textContent = "Mode: Normal (brief replies). Highlight text & right-click -> Ask Agent anytime.";
+        statusText.textContent = "Search Mode: Normal (brief replies) — Highlight text & right-click -> Ask Agent anytime.";
         botBubble.textContent = "Normal mode: brief & fast!";
       } else {
         modeDeepBtn.classList.add("active-deep");
         modeNormalBtn.classList.remove("active-normal");
-        statusText.textContent = "Mode: Deep Search — bot will slowly pass the Grand Library, find a book, and return to answer.";
+        statusText.textContent = "Search Mode: Deep Search — Bot searches the Grand Library shelves before answering.";
         botBubble.textContent = "Deep Search armed!";
       }
     }
@@ -1047,6 +1206,11 @@
     personaSelect.addEventListener("change", () => {
       const isLawyer = personaSelect.value === "lawyer";
       lawyerCrest.style.display = isLawyer ? "block" : "none";
+      const sess = getActiveSession();
+      if (sess && sess.messages.length === 0) {
+        sess.persona = personaSelect.value;
+        updateActiveSessionBanner();
+      }
       botBubble.textContent = isLawyer ? "Lawyer agent ready!" : "Scholar agent ready!";
     });
 
@@ -1055,12 +1219,14 @@
       if (!file) return;
       attachedFileName = file.name;
       attachedFileContent = await file.text();
-      fileStatus.textContent = `${file.name} (${attachedFileContent.length} chars)`;
+      fileStatus.textContent = `Attachment: ${file.name} (${attachedFileContent.length} chars)`;
       botBubble.textContent = `Loaded "${file.name}"!`;
     });
 
     function rebuildConversationContext() {
-      return chatEntries.map((item) => ({
+      const sess = getActiveSession();
+      if (!sess) return [];
+      return sess.messages.map((item) => ({
         role: item.role,
         content: item.content
       }));
@@ -1072,7 +1238,7 @@
           const row = btn.closest(".msg-row");
           const entryId = row?.dataset?.entryId;
           if (entryId) {
-            deleteChatEntry(entryId);
+            deleteMessageInSession(entryId);
           } else {
             row?.remove();
           }
@@ -1081,12 +1247,10 @@
     }
 
     deleteAllBtn.addEventListener("click", () => {
-      chatEntries = [];
-      saveHistory();
-      chatBox.innerHTML = "";
-      pickedBookCard.classList.remove("visible");
-      libraryScene.classList.remove("active");
-      botBubble.textContent = "All chat history deleted!";
+      sessions = [];
+      localStorage.removeItem(SESSIONS_STORAGE_KEY);
+      startNewChat();
+      botBubble.textContent = "All saved chats deleted!";
     });
 
     setInterval(() => {
@@ -1100,8 +1264,8 @@
 
     const BOT_LINES = [
       "Highlight text & right-click -> Ask Agent!",
-      "Normal = brief reply. Deep Search = Grand Library!",
-      "Your chat history stays saved with Delete buttons."
+      "Click + New Chat anytime for a fresh session.",
+      "Saved chats appear on the left with Delete buttons."
     ];
 
     let dragged = false;
@@ -1216,7 +1380,7 @@
       if (userQuestion === null) return;
 
       const combinedPrompt = `Regarding this highlighted text:\n"${snippet}"\n\nQuestion: ${userQuestion.trim() || "Explain this clearly."}`;
-      await submitPrompt(combinedPrompt, { inspectedRect: rect, isHighlightQuery: true });
+      await submitPrompt(combinedPrompt, { inspectedRect: rect, isHighlightQuery: true, sessionLabel: `Inspect: ${snippet.slice(0, 32)}` });
     });
 
     async function runDeepLibraryTour(prompt) {
@@ -1283,7 +1447,7 @@
       return volume;
     }
 
-    function appendChatMessage(role, text, tags = [], entryId = null, shouldScroll = true) {
+    function appendChatMessageDom(role, text, tags = [], entryId = null, shouldScroll = true) {
       const row = document.createElement("div");
       row.className = `msg-row ${role}-row`;
       if (entryId) row.dataset.entryId = entryId;
@@ -1388,6 +1552,14 @@
         return;
       }
 
+      let sess = getActiveSession();
+      if (!sess) {
+        sess = createEmptySession(personaSelect.value);
+        sessions.unshift(sess);
+        activeSessionId = sess.id;
+      }
+      sess.persona = personaSelect.value;
+
       sendBtn.disabled = true;
 
       if (options.isHighlightQuery) {
@@ -1395,9 +1567,12 @@
       }
 
       const userId = `msg_${Date.now()}_u`;
-      appendChatMessage("user", prompt, [], userId);
-      chatEntries.push({ id: userId, role: "user", content: prompt, tags: [] });
-      saveHistory();
+      appendChatMessageDom("user", prompt, [], userId);
+      sess.messages.push({ id: userId, role: "user", content: prompt, tags: [] });
+      if (sess.messages.filter((m) => m.role === "user").length === 1) {
+        sess.title = (options.sessionLabel || prompt).replace(/\s+/g, " ").trim().slice(0, 42);
+      }
+      saveSessions();
 
       let chosenVolume = null;
       if (isDeep) {
@@ -1413,7 +1588,7 @@
       else tags.push({ className: "tag-normal", label: "NORMAL (BRIEF)" });
 
       const assistantId = `msg_${Date.now()}_a`;
-      const replyBody = appendChatMessage("assistant", "Thinking...", tags, assistantId);
+      const replyBody = appendChatMessageDom("assistant", "Thinking...", tags, assistantId);
 
       try {
         const messages = [
@@ -1457,8 +1632,8 @@
           }
         }
 
-        chatEntries.push({ id: assistantId, role: "assistant", content: finalAnswer, tags });
-        saveHistory();
+        sess.messages.push({ id: assistantId, role: "assistant", content: finalAnswer, tags });
+        saveSessions();
         botBubble.textContent = isDeep ? "Told you what the book had!" : "Answered!";
       } catch (err) {
         replyBody.textContent = `Error: ${err.message}`;
@@ -1478,7 +1653,7 @@
       await submitPrompt(prompt);
     });
 
-    loadHistory();
+    loadSessions();
   </script>
 </body>
 </html>
